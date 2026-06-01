@@ -1,0 +1,376 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans)}
+.crm-wrap{padding:1rem 0;min-height:600px}
+.top-bar{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem;flex-wrap:wrap;gap:12px}
+.brand{display:flex;align-items:center;gap:10px}
+.brand-dot{width:10px;height:10px;border-radius:50%;background:#D85A30}
+.brand-name{font-size:18px;font-weight:500;color:var(--color-text-primary);letter-spacing:-0.3px}
+.brand-sub{font-size:12px;color:var(--color-text-secondary);margin-top:1px}
+.add-btn{display:flex;align-items:center;gap:6px;padding:8px 16px;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);background:var(--color-background-primary);font-size:13px;font-weight:500;color:var(--color-text-primary);cursor:pointer}
+.add-btn:hover{background:var(--color-background-secondary)}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:1.5rem}
+.metric{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:1rem;text-align:center}
+.metric-label{font-size:12px;color:var(--color-text-secondary);margin-bottom:6px}
+.metric-val{font-size:22px;font-weight:500;color:var(--color-text-primary)}
+.metric-val.orange{color:#D85A30}
+.filters{display:flex;gap:8px;margin-bottom:1rem;flex-wrap:wrap;align-items:center}
+.filter-btn{padding:5px 12px;border-radius:20px;border:0.5px solid var(--color-border-tertiary);background:transparent;font-size:12px;color:var(--color-text-secondary);cursor:pointer}
+.filter-btn.active{background:#FAECE7;border-color:#D85A30;color:#993C1D}
+.search-box{margin-left:auto;position:relative}
+.search-box input{padding:5px 10px 5px 30px;border:0.5px solid var(--color-border-tertiary);border-radius:20px;background:var(--color-background-primary);font-size:12px;color:var(--color-text-primary);width:180px}
+.search-box .si{position:absolute;left:8px;top:50%;transform:translateY(-50%);font-size:14px;color:var(--color-text-secondary)}
+.table-wrap{border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);overflow:hidden;background:var(--color-background-primary)}
+table{width:100%;border-collapse:collapse;table-layout:fixed}
+thead th{background:var(--color-background-secondary);padding:10px 12px;text-align:left;font-size:11px;font-weight:500;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:0.5px;border-bottom:0.5px solid var(--color-border-tertiary)}
+tbody tr{border-bottom:0.5px solid var(--color-border-tertiary);cursor:pointer;transition:background 0.12s}
+tbody tr:last-child{border-bottom:none}
+tbody tr:hover{background:var(--color-background-secondary)}
+tbody td{padding:10px 12px;font-size:13px;color:var(--color-text-primary);vertical-align:middle}
+.name-cell{font-weight:500}
+.event-badge{display:inline-block;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:500}
+.badge-wedding{background:#FBEAF0;color:#993556}
+.badge-corporate{background:#E6F1FB;color:#185FA5}
+.badge-social{background:#EAF3DE;color:#3B6D11}
+.stage-pill{display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:10px;font-size:11px;font-weight:500}
+.stage-new{background:#FAEEDA;color:#854F0B}
+.stage-call{background:#E6F1FB;color:#185FA5}
+.stage-proposal{background:#EEEDFE;color:#534AB7}
+.stage-nego{background:#FAECE7;color:#993C1D}
+.stage-won{background:#EAF3DE;color:#3B6D11}
+.stage-lost{background:#FCEBEB;color:#A32D2D}
+.owner-chip{display:inline-flex;align-items:center;gap:5px;font-size:12px}
+.owner-av{width:20px;height:20px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:9px;font-weight:500}
+.av-d{background:#FAECE7;color:#993C1D}
+.av-p{background:#E6F1FB;color:#185FA5}
+.action-dots{color:var(--color-text-secondary);font-size:16px;padding:2px 6px;border-radius:4px;cursor:pointer;display:inline-flex}
+.action-dots:hover{background:var(--color-background-secondary)}
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,0.35);z-index:100;display:flex;align-items:center;justify-content:center}
+.modal{background:var(--color-background-primary);border-radius:var(--border-radius-lg);border:0.5px solid var(--color-border-secondary);padding:1.5rem;width:460px;max-width:96vw;max-height:90vh;overflow-y:auto}
+.modal-title{font-size:16px;font-weight:500;margin-bottom:1rem;color:var(--color-text-primary)}
+.form-row{margin-bottom:12px}
+.form-row label{display:block;font-size:12px;color:var(--color-text-secondary);margin-bottom:4px}
+.form-row input,.form-row select,.form-row textarea{width:100%;padding:8px 10px;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);background:var(--color-background-primary);font-size:13px;color:var(--color-text-primary)}
+.form-row textarea{resize:vertical;min-height:60px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.modal-btns{display:flex;gap:8px;justify-content:flex-end;margin-top:1rem}
+.btn-cancel{padding:7px 16px;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);background:transparent;font-size:13px;color:var(--color-text-secondary);cursor:pointer}
+.btn-save{padding:7px 16px;border:0.5px solid #D85A30;border-radius:var(--border-radius-md);background:#D85A30;font-size:13px;color:#fff;cursor:pointer;font-weight:500}
+.btn-save:hover{background:#993C1D}
+.empty{text-align:center;padding:2rem;color:var(--color-text-secondary);font-size:13px}
+.col-name{width:18%}
+.col-phone{width:12%}
+.col-type{width:10%}
+.col-date{width:10%}
+.col-budget{width:11%}
+.col-stage{width:13%}
+.col-owner{width:11%}
+.col-next{width:12%}
+.col-act{width:5%}
+.budget-text{font-family:var(--font-mono);font-size:12px}
+.next-text{font-size:11px;color:var(--color-text-secondary)}
+.overdue{color:#E24B4A}
+.detail-modal{width:540px}
+.detail-section{margin-bottom:1rem}
+.detail-label{font-size:11px;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:6px}
+.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.detail-item{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:8px 10px}
+.detail-item-label{font-size:11px;color:var(--color-text-secondary);margin-bottom:2px}
+.detail-item-val{font-size:13px;font-weight:500;color:var(--color-text-primary)}
+.stage-select-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:1rem}
+.stage-chip{padding:4px 10px;border-radius:10px;font-size:11px;cursor:pointer;border:0.5px solid transparent;transition:all 0.1s}
+.stage-chip.active-chip{border-color:var(--color-border-primary)}
+</style>
+
+<h2 class="sr-only">TAD Events CRM — lead pipeline tracker</h2>
+<div class="crm-wrap">
+  <div class="top-bar">
+    <div class="brand">
+      <div class="brand-dot"></div>
+      <div>
+        <div class="brand-name">TAD Events — CRM</div>
+        <div class="brand-sub">Lead pipeline tracker</div>
+      </div>
+    </div>
+    <button class="add-btn" onclick="openAdd()"><i class="ti ti-plus" aria-hidden="true"></i> Add enquiry</button>
+  </div>
+
+  <div class="metrics" id="metrics"></div>
+
+  <div class="filters">
+    <button class="filter-btn active" data-f="All" onclick="setFilter(this,'All')">All</button>
+    <button class="filter-btn" data-f="New enquiry" onclick="setFilter(this,'New enquiry')">New</button>
+    <button class="filter-btn" data-f="Call done" onclick="setFilter(this,'Call done')">Call done</button>
+    <button class="filter-btn" data-f="Proposal sent" onclick="setFilter(this,'Proposal sent')">Proposal sent</button>
+    <button class="filter-btn" data-f="Negotiation" onclick="setFilter(this,'Negotiation')">Negotiation</button>
+    <button class="filter-btn" data-f="Won" onclick="setFilter(this,'Won')">Won</button>
+    <button class="filter-btn" data-f="Lost" onclick="setFilter(this,'Lost')">Lost</button>
+    <div class="search-box">
+      <i class="ti ti-search si" aria-hidden="true"></i>
+      <input type="text" placeholder="Search leads..." id="searchInput" oninput="render()">
+    </div>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th class="col-name">Name</th>
+          <th class="col-phone">Phone</th>
+          <th class="col-type">Event type</th>
+          <th class="col-date">Event date</th>
+          <th class="col-budget">Budget</th>
+          <th class="col-stage">Stage</th>
+          <th class="col-owner">Owner</th>
+          <th class="col-next">Next action</th>
+          <th class="col-act"></th>
+        </tr>
+      </thead>
+      <tbody id="leads-body"></tbody>
+    </table>
+    <div class="empty" id="empty-state" style="display:none">No leads found.</div>
+  </div>
+</div>
+
+<div class="modal-bg" id="addModal" style="display:none" onclick="closeIfBg(event,'addModal')">
+  <div class="modal">
+    <div class="modal-title" id="modal-title-text">New enquiry</div>
+    <div class="form-grid">
+      <div class="form-row"><label>Client name</label><input id="f-name" type="text" placeholder="Rahul Sharma"></div>
+      <div class="form-row"><label>Phone</label><input id="f-phone" type="text" placeholder="+91 98765 43210"></div>
+    </div>
+    <div class="form-grid">
+      <div class="form-row"><label>Event type</label>
+        <select id="f-type">
+          <option>Wedding</option><option>Corporate</option><option>Social</option>
+        </select>
+      </div>
+      <div class="form-row"><label>Event date</label><input id="f-date" type="date"></div>
+    </div>
+    <div class="form-grid">
+      <div class="form-row"><label>Budget (₹)</label><input id="f-budget" type="number" placeholder="500000"></div>
+      <div class="form-row"><label>Source</label>
+        <select id="f-source">
+          <option>Referral</option><option>Instagram</option><option>Google</option><option>Walk-in</option><option>JustDial</option><option>Other</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-grid">
+      <div class="form-row"><label>Stage</label>
+        <select id="f-stage">
+          <option>New enquiry</option><option>Call done</option><option>Meeting done</option><option>Proposal sent</option><option>Negotiation</option><option>Won</option><option>Lost</option>
+        </select>
+      </div>
+      <div class="form-row"><label>Owner</label>
+        <select id="f-owner"><option>Divik</option><option>Partner</option></select>
+      </div>
+    </div>
+    <div class="form-row"><label>Next action</label><input id="f-next" type="text" placeholder="Call to discuss proposal"></div>
+    <div class="form-row"><label>Notes</label><textarea id="f-notes" placeholder="Any additional details..."></textarea></div>
+    <div class="modal-btns">
+      <button class="btn-cancel" onclick="closeModal('addModal')">Cancel</button>
+      <button class="btn-save" onclick="saveLead()">Save lead</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-bg" id="detailModal" style="display:none" onclick="closeIfBg(event,'detailModal')">
+  <div class="modal detail-modal" id="detail-content"></div>
+</div>
+
+<script>
+const STAGES=['New enquiry','Call done','Meeting done','Proposal sent','Negotiation','Won','Lost'];
+const STAGE_CLASS={
+  'New enquiry':'stage-new','Call done':'stage-call','Meeting done':'stage-call',
+  'Proposal sent':'stage-proposal','Negotiation':'stage-nego','Won':'stage-won','Lost':'stage-lost'
+};
+const EVENT_CLASS={Wedding:'badge-wedding',Corporate:'badge-corporate',Social:'badge-social'};
+
+let leads=[
+  {id:1,name:'Priya & Karan Mehta',phone:'+91 98100 12345',type:'Wedding',date:'2026-11-15',budget:1800000,source:'Referral',stage:'Proposal sent',owner:'Divik',next:'Follow up on proposal',notes:'Grand wedding, 400+ guests, South Delhi venue preferred'},
+  {id:2,name:'Infosys Delhi (HR)',phone:'+91 11 4321 0000',type:'Corporate',date:'2026-07-22',budget:650000,source:'LinkedIn',stage:'Negotiation',owner:'Partner',next:'Send revised quote',notes:'Annual day event, 300 employees'},
+  {id:3,name:'Sunita Agarwal',phone:'+91 98201 77654',type:'Wedding',date:'2026-12-05',budget:3200000,source:'Instagram',stage:'Meeting done',owner:'Divik',next:'Prepare proposal',notes:'Luxury wedding, 600+ pax, wants floral theme'},
+  {id:4,name:'Rajesh Kapoor',phone:'+91 99110 34567',type:'Social',date:'2026-08-10',budget:200000,source:'Google',stage:'Call done',owner:'Partner',next:'Schedule site visit',notes:'25th anniversary party, 80 guests'},
+  {id:5,name:'HDFC Bank — Admin',phone:'+91 11 2233 4455',type:'Corporate',date:'2026-09-18',budget:900000,source:'Referral',stage:'Won',owner:'Partner',next:'Send welcome email',notes:'Product launch event, signed 3 June'},
+  {id:6,name:'Nisha & Arjun Bhatia',phone:'+91 97400 66321',type:'Wedding',date:'2027-01-20',budget:500000,source:'JustDial',stage:'New enquiry',owner:'Divik',next:'Call within 2 hrs',notes:''},
+  {id:7,name:'TCS Delhi Office',phone:'+91 98765 11223',type:'Corporate',date:'2026-07-05',budget:400000,source:'Other',stage:'Lost',owner:'Divik',next:'—',notes:'Budget constraints cited'},
+];
+
+let nextId=8;
+let activeFilter='All';
+let editingId=null;
+
+function formatBudget(n){
+  if(!n)return'—';
+  if(n>=100000)return'₹'+(n/100000).toFixed(1)+'L';
+  return'₹'+Number(n).toLocaleString('en-IN');
+}
+
+function calcMetrics(){
+  const active=leads.filter(l=>l.stage!=='Won'&&l.stage!=='Lost');
+  const won=leads.filter(l=>l.stage==='Won');
+  const pipeline=active.reduce((s,l)=>s+(l.budget||0),0);
+  return{total:leads.length,active:active.length,won:won.length,pipeline};
+}
+
+function renderMetrics(){
+  const m=calcMetrics();
+  document.getElementById('metrics').innerHTML=`
+    <div class="metric"><div class="metric-label">Total leads</div><div class="metric-val">${m.total}</div></div>
+    <div class="metric"><div class="metric-label">Active</div><div class="metric-val">${m.active}</div></div>
+    <div class="metric"><div class="metric-label">Won</div><div class="metric-val" style="color:#3B6D11">${m.won}</div></div>
+    <div class="metric"><div class="metric-label">Pipeline value</div><div class="metric-val orange">${formatBudget(m.pipeline)}</div></div>
+  `;
+}
+
+function setFilter(el,f){
+  activeFilter=f;
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  el.classList.add('active');
+  render();
+}
+
+function render(){
+  const q=(document.getElementById('searchInput').value||'').toLowerCase();
+  let filtered=leads.filter(l=>{
+    if(activeFilter!=='All'&&l.stage!==activeFilter)return false;
+    if(q&&!l.name.toLowerCase().includes(q)&&!l.type.toLowerCase().includes(q)&&!l.owner.toLowerCase().includes(q))return false;
+    return true;
+  });
+  const tbody=document.getElementById('leads-body');
+  if(filtered.length===0){
+    tbody.innerHTML='';
+    document.getElementById('empty-state').style.display='block';
+  } else {
+    document.getElementById('empty-state').style.display='none';
+    tbody.innerHTML=filtered.map(l=>`
+      <tr onclick="openDetail(${l.id})">
+        <td class="col-name"><span class="name-cell">${l.name}</span></td>
+        <td class="col-phone" style="font-size:12px;color:var(--color-text-secondary)">${l.phone}</td>
+        <td class="col-type"><span class="event-badge ${EVENT_CLASS[l.type]||''}">${l.type}</span></td>
+        <td class="col-date" style="font-size:12px">${l.date?l.date.split('-').reverse().join('/'):'—'}</td>
+        <td class="col-budget"><span class="budget-text">${formatBudget(l.budget)}</span></td>
+        <td class="col-stage"><span class="stage-pill ${STAGE_CLASS[l.stage]||''}">${l.stage}</span></td>
+        <td class="col-owner">
+          <span class="owner-chip">
+            <span class="owner-av ${l.owner==='Divik'?'av-d':'av-p'}">${l.owner==='Divik'?'D':'P'}</span>
+            ${l.owner}
+          </span>
+        </td>
+        <td class="col-next"><span class="next-text">${l.next||'—'}</span></td>
+        <td class="col-act" onclick="event.stopPropagation()">
+          <span class="action-dots" onclick="openEdit(${l.id})"><i class="ti ti-edit" aria-hidden="true"></i></span>
+        </td>
+      </tr>
+    `).join('');
+  }
+  renderMetrics();
+}
+
+function openAdd(){
+  editingId=null;
+  document.getElementById('modal-title-text').textContent='New enquiry';
+  ['name','phone','date','budget','next','notes'].forEach(f=>document.getElementById('f-'+f).value='');
+  document.getElementById('f-type').value='Wedding';
+  document.getElementById('f-stage').value='New enquiry';
+  document.getElementById('f-source').value='Referral';
+  document.getElementById('f-owner').value='Divik';
+  document.getElementById('addModal').style.display='flex';
+}
+
+function openEdit(id){
+  const l=leads.find(x=>x.id===id);
+  if(!l)return;
+  editingId=id;
+  document.getElementById('modal-title-text').textContent='Edit lead';
+  document.getElementById('f-name').value=l.name;
+  document.getElementById('f-phone').value=l.phone;
+  document.getElementById('f-type').value=l.type;
+  document.getElementById('f-date').value=l.date||'';
+  document.getElementById('f-budget').value=l.budget||'';
+  document.getElementById('f-source').value=l.source||'Referral';
+  document.getElementById('f-stage').value=l.stage;
+  document.getElementById('f-owner').value=l.owner;
+  document.getElementById('f-next').value=l.next||'';
+  document.getElementById('f-notes').value=l.notes||'';
+  document.getElementById('detailModal').style.display='none';
+  document.getElementById('addModal').style.display='flex';
+}
+
+function saveLead(){
+  const name=document.getElementById('f-name').value.trim();
+  if(!name)return;
+  const data={
+    name,phone:document.getElementById('f-phone').value.trim(),
+    type:document.getElementById('f-type').value,
+    date:document.getElementById('f-date').value,
+    budget:parseInt(document.getElementById('f-budget').value)||0,
+    source:document.getElementById('f-source').value,
+    stage:document.getElementById('f-stage').value,
+    owner:document.getElementById('f-owner').value,
+    next:document.getElementById('f-next').value.trim(),
+    notes:document.getElementById('f-notes').value.trim()
+  };
+  if(editingId){
+    const idx=leads.findIndex(l=>l.id===editingId);
+    if(idx>-1)leads[idx]={...leads[idx],...data};
+  } else {
+    leads.unshift({id:nextId++,...data});
+  }
+  closeModal('addModal');
+  render();
+}
+
+function openDetail(id){
+  const l=leads.find(x=>x.id===id);
+  if(!l)return;
+  document.getElementById('detail-content').innerHTML=`
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem">
+      <div>
+        <div style="font-size:16px;font-weight:500;color:var(--color-text-primary)">${l.name}</div>
+        <div style="font-size:12px;color:var(--color-text-secondary);margin-top:2px">${l.phone} · ${l.source}</div>
+      </div>
+      <span class="event-badge ${EVENT_CLASS[l.type]||''}">${l.type}</span>
+    </div>
+    <div class="detail-section">
+      <div class="detail-label">Stage</div>
+      <div class="stage-select-row">
+        ${STAGES.map(s=>`<span class="stage-chip ${STAGE_CLASS[s]||''} ${s===l.stage?'active-chip':''}" onclick="updateStage(${l.id},'${s}')">${s}</span>`).join('')}
+      </div>
+    </div>
+    <div class="detail-section">
+      <div class="detail-grid">
+        <div class="detail-item"><div class="detail-item-label">Event date</div><div class="detail-item-val">${l.date?l.date.split('-').reverse().join('/'):'Not set'}</div></div>
+        <div class="detail-item"><div class="detail-item-label">Budget</div><div class="detail-item-val">${formatBudget(l.budget)}</div></div>
+        <div class="detail-item"><div class="detail-item-label">Owner</div><div class="detail-item-val">${l.owner}</div></div>
+        <div class="detail-item"><div class="detail-item-label">Source</div><div class="detail-item-val">${l.source}</div></div>
+      </div>
+    </div>
+    ${l.next?`<div class="detail-section"><div class="detail-label">Next action</div><div style="font-size:13px;padding:8px 10px;background:var(--color-background-secondary);border-radius:var(--border-radius-md)">${l.next}</div></div>`:''}
+    ${l.notes?`<div class="detail-section"><div class="detail-label">Notes</div><div style="font-size:13px;color:var(--color-text-secondary);padding:8px 10px;background:var(--color-background-secondary);border-radius:var(--border-radius-md)">${l.notes}</div></div>`:''}
+    <div class="modal-btns">
+      <button class="btn-cancel" onclick="deleteLead(${l.id})"><i class="ti ti-trash" style="font-size:14px;vertical-align:-2px" aria-hidden="true"></i> Delete</button>
+      <button class="btn-cancel" onclick="closeModal('detailModal')">Close</button>
+      <button class="btn-save" onclick="openEdit(${l.id})"><i class="ti ti-edit" style="font-size:14px;vertical-align:-2px;color:#fff" aria-hidden="true"></i> Edit</button>
+    </div>
+  `;
+  document.getElementById('detailModal').style.display='flex';
+}
+
+function updateStage(id,stage){
+  const l=leads.find(x=>x.id===id);
+  if(l){l.stage=stage;render();openDetail(id);}
+}
+
+function deleteLead(id){
+  leads=leads.filter(l=>l.id!==id);
+  closeModal('detailModal');
+  render();
+}
+
+function closeModal(id){document.getElementById(id).style.display='none'}
+function closeIfBg(e,id){if(e.target===document.getElementById(id))closeModal(id)}
+
+render();
+</script>
